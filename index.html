@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quick To-Do</title>
+</head>
+<body style="font-family: sans-serif; max-width: 400px; margin: 40px auto;">
+  <h2>My Tasks</h2>
+  <input id="task" placeholder="Add a new task...">
+  <button onclick="add()">Add</button>
+  <ul id="list"></ul>
+  <script>
+    function add() {
+      const input = document.getElementById('task');
+      if (!input.value.trim()) return;
+      document.getElementById('list').innerHTML += `<li onclick="this.remove()">${input.value}</li>`;
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
